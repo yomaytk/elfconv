@@ -213,13 +213,12 @@ DEF_SEM_U64_STATE(FCVTZS_Float64ToSInt64_FPSRStatus, RF64 src) {
 }
 
 // FCVTAS  <Xd>, <Dn>
-// (FIXME) not using rounding to nearest with ties to Away
 DEF_SEM_U64_STATE(FCVTAS_Float64ToSInt64, RF64 src) {
-  return CheckedCast<float64_t, int64_t>(state, Read(src));
+  return CheckedCast<float64_t, int64_t>(state, FRoundAwayFromZero64(Read(src)));
 }
 // FPSR
 DEF_SEM_U64_STATE(FCVTAS_Float64ToSInt64_FPSRStatus, RF64 src) {
-  return CheckedCastFPSRStatus<float64_t, int64_t>(state, Read(src));
+  return CheckedCastFPSRStatus<float64_t, int64_t>(state, FRoundAwayFromZero64(Read(src)));
 }
 
 // FCVT  <Dd>, <Sn>
@@ -241,14 +240,12 @@ DEF_SEM_F32_STATE(FCVT_Float64ToFloat32_FPSRStatus, RF64 src) {
 }
 
 // FRINTA  <Dd>, <Dn>
-// (FIXME) not using rounding to nearest with ties to Away
-DEF_SEM_F64_STATE(FRINTA_Float64ToSInt64, RF64 src) {
-  return CheckedCast<int64_t, float64_t>(state, CheckedCast<float64_t, int64_t>(state, Read(src)));
+DEF_SEM_F64_STATE(FRINTA_D, RF64 src) {
+  return FRoundAwayFromZero64(Read(src));
 }
 // FPSR
-DEF_SEM_F64_STATE(FRINTA_Float64ToSInt64_FPSRStatus, RF64 src) {
-  return CheckedCastFPSRStatus<int64_t, float64_t>(
-      state, CheckedCastFPSRStatus<float64_t, int64_t>(state, Read(src)));
+DEF_SEM_F64_STATE(FRINTA_D_FPSRStatus, RF64 src) {
+  return CheckedFloatUnaryOp(state, FRoundAwayFromZero64, Read(src));
 }
 
 }  // namespace
@@ -346,9 +343,9 @@ DEF_ISEL(FCVT_SD_FLOATDP1) = FCVT_Float64ToFloat32;  // FCVT  <Sd>, <Dn>
 DEF_ISEL(FCVT_DS_FLOATDP1_FPSRSTATUS) = FCVT_Float32ToFloat64_FPSRStatus;  // FCVT  <Dd>, <Sn>
 DEF_ISEL(FCVT_SD_FLOATDP1_FPSRSTATUS) = FCVT_Float64ToFloat32_FPSRStatus;  // FCVT  <Sd>, <Dn>
 
-DEF_ISEL(FRINTA_D_FLOATDP1) = FRINTA_Float64ToSInt64;  // FRINTA  <Dd>, <Dn>
+DEF_ISEL(FRINTA_D_FLOATDP1) = FRINTA_D;  // FRINTA  <Dd>, <Dn>
 // FPSR
-DEF_ISEL(FRINTA_D_FLOATDP1_FPSRSTATUS) = FRINTA_Float64ToSInt64_FPSRStatus;  // FRINTA  <Dd>, <Dn>
+DEF_ISEL(FRINTA_D_FLOATDP1_FPSRSTATUS) = FRINTA_D_FPSRStatus;  // FRINTA  <Dd>, <Dn>
 
 // FRINTM  <Sd>, <Sn>
 namespace {

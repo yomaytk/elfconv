@@ -317,11 +317,9 @@ SYMBOL(__aarch64_test_table_begin):
 #include "tests/AArch64/CONVERT/FCVT_t_FLOAT2INT.S"
 #include "tests/AArch64/CONVERT/SCVTF_n_FLOAT2INT.S"
 #include "tests/AArch64/CONVERT/UCVTF_n_FLOAT2INT.S"
-// TODO: FCVTAS semantics bug - lifted result differs from native
-// #include "tests/AArch64/CONVERT/FCVTAS_nS_FLOAT2INT.S"
+#include "tests/AArch64/CONVERT/FCVTAS_nS_FLOAT2INT.S"
 #include "tests/AArch64/CONVERT/FCVTZS_64S_FLOAT2INT.S"
-// TODO: FRINTA semantics bug - lifted result differs from native
-// #include "tests/AArch64/CONVERT/FRINTA_t_FLOATDP1.S"
+#include "tests/AArch64/CONVERT/FRINTA_t_FLOATDP1.S"
 #include "tests/AArch64/CONVERT/FRINTM_t_FLOATDP1.S"
 
 #include "tests/AArch64/DATAXFER/FMOV_t_FLOATIMM.S"
